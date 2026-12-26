@@ -19,6 +19,7 @@ for file in 1-wind-post 2-glassreed-fen 3-kestrel-works; do
     [[ $(size "$src/$file.webp") == "$expected" ]] || {
       echo "Expected $expected for $src/$file.webp" >&2; exit 1;
     }
+    node artwork/bayer.mjs --check "$expected" "$src/$file.webp"
   done < artwork/frames.tsv
   # Compare the exported panorama to its source at thumbnail size. A missing
   # upscaler model can produce a valid file containing a nearly black picture.

@@ -132,8 +132,9 @@ int main(int argc, char **argv) {
             if (first || mode == "--all") {
                 int width, height;
                 CV_Assert(std::sscanf(dimensions.c_str(), "%dx%d", &width, &height) == 2);
-                fs::path folder = group == "32x9" ? "backgrounds" : "editions/" + group;
-                if (!first) folder = "build/sizes/" + dimensions;
+                // Keep the original continuous-tone export for this exact
+                // panel. The separate Bayer pass never resizes its input.
+                fs::path folder = fs::path("build/continuous") / dimensions;
                 // For the sea cliffs keep more of the meadow. For the hangar
                 // keep the floor below the wheels when the frame gets wider.
                 const bool panorama = width > height*2;

@@ -15,4 +15,5 @@ for painting in artwork/masters/*.png; do
 done
 result=0
 for pid in "${pids[@]}"; do wait "$pid" || result=1; done
-exit "$result"
+(( result == 0 )) || exit "$result"
+artwork/index-frames.sh "$@"

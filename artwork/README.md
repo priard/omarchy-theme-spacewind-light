@@ -25,13 +25,27 @@ some of the painted texture. In the first panorama, a separate
 rigging and brass hinges to a 410 × 260 region. The original sky shows
 through the lines between the sails.
 
-Each target in [frames.tsv](frames.tsv) gets an exact aspect-ratio crop
-from the uncompressed print, followed by one WebP encode at quality 96
-with high-quality chroma subsampling. The first size in each row is in
-the repository. The extra sizes go to the corresponding release ZIP.
+## Bayer dithering
+
+The [frame list](frames.tsv) gives each display size an exact aspect-ratio
+crop. The first size in each row lives in the repository. The extra sizes
+go to the corresponding release ZIP.
+
+The print pass recreates the full-color frames from version 1.2.0 at
+quality 96 in `build/continuous/`. The [Bayer pass](bayer.mjs) uses these
+same inputs for the whole scene, including the pilot, sky and foreground.
+For each RGB555 color bin it picks a pair from 32 fixed colors and uses
+the ranks of an 8 × 8 Bayer matrix to set their proportions. A matrix
+cell covers 2 × 2 pixels on screens with a short edge of at least 2000
+pixels, and one pixel on smaller displays.
+
+The renderer applies the pattern after resizing. It saves lossless WebP,
+decodes each export and checks every pixel against the result in memory.
+All three 7680 × 2160 panoramas use the complete palette. A smaller
+frame may use a subset.
 
 Rebuilding uses a C++20 compiler, pkg-config, OpenCV 4 or 5,
-libwebp, ImageMagick 7 and Real-ESRGAN x4plus-anime. Keep the executable
+libwebp, Node.js, ImageMagick 7 and Real-ESRGAN x4plus-anime. Keep the executable
 `realesrgan-ncnn-vulkan` beside its `models/` directory and put it on
 your path or set `REALESRGAN` to its absolute path. Set `MODELS` if
 the weights are stored elsewhere. From the repository root, run
@@ -95,8 +109,9 @@ shell text, selected rows, password prompts and focus indicators.
 Slot 0 is the terminal background. Contrast ratios are compared before
 rounding.
 
-The full check uses Bash, Omarchy 4.6.3, ImageMagick, FFmpeg and jq.
-It checks image dimensions and compares each panorama with its source.
+The full check uses Bash, Omarchy 4.6.3, ImageMagick, Node.js, FFmpeg and jq.
+It verifies image dimensions and palette membership, then compares each
+panorama with its source.
 Omarchy's still-image inspector receives a poster frame for the loop and
 writes `build/desktop.png`. The real media files go through theme staging,
 intro resolution and video decoding. The test compares the intro's last
@@ -112,4 +127,5 @@ then compares the extracted files with the checkout.
 After `artwork/render.sh --all` and `artwork/motion.sh --all`, run
 `artwork/packs.sh`. This needs zip, unzip, webpinfo and FFmpeg.
 The script collects all 26 screen sizes in `build/sizes/`, tests
-the nine archives and writes their checksums in `build/releases/`.
+the nine archives, exports Wind Post as a full-resolution PNG and writes
+their checksums in `build/releases/`.

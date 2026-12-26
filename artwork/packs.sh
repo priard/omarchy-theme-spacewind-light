@@ -24,6 +24,7 @@ while read -r group primary rest; do
         echo "Missing or wrong dimensions for $file. Run artwork/render.sh --all." >&2; exit 1;
       }
       webpinfo -quiet "build/sizes/$file"
+      node artwork/bayer.mjs --check "$sz" "build/sizes/$file"
       files+=("$file")
     done
   done
@@ -38,10 +39,14 @@ done
 motion="$base-motion-32x9.zip"
 (cd build/motion-32x9; zip -q -0 -X "$temp/$motion" intros/1-wind-post.mp4 4-seed-flight.mp4)
 unzip -tq "$temp/$motion"
-archives+=("$motion")
+# Offer the selected panorama as a direct PNG download as well.
+png="$base-wind-post-7680x2160.png"
+magick backgrounds/1-wind-post.webp -strip -define png:compression-level=4 "png24:$temp/$png"
+cmp <(magick backgrounds/1-wind-post.webp -depth 8 rgb:-) <(magick "$temp/$png" -depth 8 rgb:-)
+assets=("${archives[@]}" "$motion" "$png")
 (
   cd "$temp"
-  sha256sum "${archives[@]}" > "$base-packs.sha256"
+  sha256sum "${assets[@]}" > "$base-packs.sha256"
   sha256sum -c "$base-packs.sha256"
-  mv "${archives[@]}" "$base-packs.sha256" "$out/"
+  mv "${assets[@]}" "$base-packs.sha256" "$out/"
 )

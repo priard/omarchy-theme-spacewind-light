@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Space Wind Light · Wallpaper gallery</title>
+  <title>Space Wind Light · 32-color wallpaper gallery</title>
   <link rel="icon" href="../artwork/mark.svg" type="image/svg+xml">
   <style>
     :root { color-scheme:light; color:#15323a; background:#fcfbef; font:100%/1.5 Inter, system-ui, sans-serif }
@@ -70,7 +70,7 @@
           <option value="9x16">9∶16 · Portrait</option>
         </select>
       </label>
-      <button id="zoom" type="button" title="Inspect at full resolution" aria-label="View at 1∶1" aria-controls="viewport" aria-pressed="false">1∶1</button></div>
+      <button id="zoom" type="button" title="Inspect at full resolution" aria-controls="viewport" aria-pressed="false">1∶1</button></div>
     </form>
     <figure>
       <div id="viewport" tabindex="0" role="region" aria-label="Wallpaper preview. Scroll to explore at full resolution.">
@@ -82,9 +82,9 @@
           <p id="caption">One last letter. The pilot spots the courier just as he turns for the bay.</p>
         </div>
         <div id="info">
-          <span id="size">7680 × 2160</span>
+          <span>32 colors · </span><span id="size">7680 × 2160</span>
           <div id="actions"><a id="open" href="../backgrounds/1-wind-post.webp">Open image ↗</a>
-            <a id="pack" href="https://github.com/priard/omarchy-theme-spacewind-light/releases/tag/v1.2.0">Get size pack ↓</a>
+            <a id="pack" href="https://github.com/priard/omarchy-theme-spacewind-light/releases/tag/v1.3.0">Get size pack ↓</a>
           </div>
         </div>
       </figcaption>
@@ -99,7 +99,7 @@
     </details>
   </main>
   <footer>
-    <span>Space Wind Light · 1.2.0</span>
+    <span>Space Wind Light · 32 colors · Bayer 8×8 · 1.3.0</span>
     <a href="../backgrounds/intros/1-wind-post.mp4">Wind Post intro · 4.5 s</a>
     <a href="../backgrounds/4-seed-flight.mp4">Seed Flight loop · 18 s</a>
   </footer>
@@ -122,6 +122,8 @@
     let active = 0
     function fit() {
       const actual = zoom.getAttribute('aria-pressed') === 'true'
+      zoom.textContent = actual ? 'Full scene' : '1∶1'
+      zoom.title = actual ? 'Fit the whole scene' : 'Inspect the Bayer pattern at full resolution'
       viewport.classList.toggle('zoomed', actual)
       photo.style.width = actual ? photo.naturalWidth / window.devicePixelRatio + 'px' : ''
       viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2
@@ -148,7 +150,7 @@
       get('title').textContent = buttons[active].textContent
       get('caption').textContent = story
       get('open').href = path
-      get('pack').href = 'https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-' + edition + '.zip'
+      get('pack').href = 'https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.3.0/space-wind-light-1.3.0-' + edition + '.zip'
       if (photo.complete && photo.naturalWidth) fit()
     }
     buttons.forEach((b, i) => b.addEventListener('click', () => { active = i; show() }))
