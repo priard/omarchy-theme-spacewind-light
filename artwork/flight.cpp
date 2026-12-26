@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
     std::mt19937 rng(4571);
     auto unit = [&] { return double(rng()) / rng.max(); };
     std::vector<Seed> seeds;
-    for (int i = 0; i < (loop ? 38 : 85); ++i)
+    for (int i = 0; i < (loop ? 38 : 57); ++i)
         seeds.push_back({unit(),unit(),unit(),unit(),tau*unit()});
     std::ranges::sort(seeds, {}, &Seed::depth);
     for (int f = 0; f < frames; ++f) {
@@ -68,7 +68,7 @@ int main(int argc, char **argv) {
             double near = pow(s.depth, 2.8);
             double a = tau*t;
             double drift = loop ? t+s.start : t*(.45+.40*near)+s.start-.22;
-            double x = loop ? std::fmod(drift, 1.)*1.12-.06 : drift;
+            double x = loop ? std::fmod(drift, 1.)*1.12-.06 : 1.-drift;
             double y = .09 + .82*s.altitude;
             // Each harmonic completes whole turns in the loop. The seam
             // of each individual flight path falls outside the frame.
@@ -76,6 +76,11 @@ int main(int argc, char **argv) {
             x += .007*sin(eddy)+.009*cos(2*a+s.phase);
             y += .064*sin(eddy)+.016*sin(3*eddy);
             if (!loop) y -= t*(.32+.54*s.curl) - .18;
+            // A local updraft carries the seeds just above the courier.
+            // Fall off to zero before the horizontal wrap in the lagoon.
+            const double dx = (x - (loop ? .516 : .39)) / .085;
+            const double dy = (y - (loop ? .55 : .47)) / .3;
+            y -= .24 * std::exp(-dx*dx - dy*dy);
             double z = .86+.14*cos(eddy);
             double scale = height*(.006 + near*(loop ? .029 : .045))*z;
             if (x < -.054 || x > 1.054 || y < -.10 || y > 1.10) continue;
@@ -83,7 +88,7 @@ int main(int argc, char **argv) {
             p.save();
             p.setOpacity((.68+.30*near)*visibility*visibility*(3-2*visibility));
             p.translate(width*x, height*y);
-            drawSeed(p,scale,s.phase+a,37+24*sin(eddy)+12*cos(3*eddy+s.phase));
+            drawSeed(p,scale,s.phase+a,(loop ? 37 : -37)+24*sin(eddy)+12*cos(3*eddy+s.phase));
             p.restore();
         }
         p.end();

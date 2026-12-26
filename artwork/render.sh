@@ -8,7 +8,7 @@ opencv=opencv5
 pkg-config --exists "$opencv" || opencv=opencv4
 g++ -std=c++20 -O3 -Wall -Wextra artwork/print.cpp -o build/print \
   $(pkg-config --cflags "$opencv" libwebp) $(pkg-config --libs-only-L "$opencv" libwebp) \
-  -lopencv_imgcodecs -lopencv_imgproc -lopencv_video -lopencv_core -lwebp
+  -lopencv_imgcodecs -lopencv_imgproc -lopencv_core -lwebp
 for painting in artwork/masters/*.png; do
   build/print "$(basename "$painting" .png)" "${1:-primary}" &
   pids+=("$!")

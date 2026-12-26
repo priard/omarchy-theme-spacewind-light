@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 · 2026-12-27
+
+- Follow a mail courier and a swallow through three original anime scenes.
+- Added separate panoramic, standard and portrait drawings for every stop on the route.
+- Rebuilt all 78 wallpapers and both motion clips, including the optional 7680 × 2160 versions.
+- Updated the theme picker, desktop preview and gallery. The interface colors are unchanged.
+
 ## 1.1.0 · 2026-12-26
 
 - Refined the sails, wind pumps, glassreeds and airfield with four higher-resolution paintings.

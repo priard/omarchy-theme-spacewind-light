@@ -1,13 +1,14 @@
-![Space Wind Light for Omarchy. A red-sailed mail boat flies above an estuary between green hills.](docs/cover.webp)
+![Space Wind Light for Omarchy. A courier in yellow waves a sealed letter at a flying mail boat.](docs/cover.webp)
 
 **Space Wind Light** is a light theme for [Omarchy](https://omarchy.org/).
-The morning post travels by sail, giant flowers lean into the wind, and a
-survey plane rests above the clouds. The three landscapes share a palette
-of ivory, deep teal and poppy red.
+One letter is still in the satchel when the mail boat takes off.
+The courier races up the headland, a swallow at her shoulder.
+Follow them from the windy coast to the quiet of the glassreeds
+and home to the hangar above the clouds.
 
-[Install](#install) · [Wallpapers](#wallpapers) · [Colors and contrast](#colors-and-contrast) · [Motion](#motion) · [Extras](#extras) · [Release 1.1.0](https://github.com/priard/omarchy-theme-spacewind-light/releases/tag/v1.1.0)
+[Install](#install) · [Wallpapers](#wallpapers) · [Colors and contrast](#colors-and-contrast) · [Motion](#motion) · [Extras](#extras) · [Release 1.2.0](https://github.com/priard/omarchy-theme-spacewind-light/releases/tag/v1.2.0)
 
-![Neovim and Foot on the 32∶9 Wind Post desktop. The mail boat remains visible between the windows.](docs/desktop.webp)
+![Neovim and Foot on the 32∶9 Wind Post desktop. The courier and mail boat are visible between the windows.](docs/desktop.webp)
 
 ## Install
 
@@ -27,16 +28,16 @@ Open the theme picker with **Ctrl + Shift + Super + Space** and look for the
 <details>
 <summary>Install the smaller release archive</summary>
 
-Download the [theme archive](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0.tar.gz)
-and its [SHA-256 checksum](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0.tar.gz.sha256).
+Download the [theme archive](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0.tar.gz)
+and its [SHA-256 checksum](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0.tar.gz.sha256).
 From that directory, verify the download and unpack into a fresh folder.
 
 ```sh
 dest="$HOME/.config/omarchy/themes/space-wind-light"
-sha256sum -c space-wind-light-1.1.0.tar.gz.sha256 &&
+sha256sum -c space-wind-light-1.2.0.tar.gz.sha256 &&
   mkdir -p "$HOME/.config/omarchy/themes" &&
   mkdir "$dest" &&
-  tar -xzf space-wind-light-1.1.0.tar.gz --strip-components=1 -C "$dest"
+  tar -xzf space-wind-light-1.2.0.tar.gz --strip-components=1 -C "$dest"
 ```
 
 Select the theme when ready. The archive includes the panoramas, videos,
@@ -70,7 +71,7 @@ git -C "$HOME/.config/omarchy/themes/space-wind-light" pull --ff-only &&
 
 ## Wallpapers
 
-![Wind Post over the valley, Glassreed Fen with a floating garden and Kestrel Works at sunset.](docs/valley.webp)
+![The courier signals the mail boat, drifts beneath the glassreeds and watches the sunset from the hangar.](docs/valley.webp)
 
 Choose the ZIP that contains your screen resolution. Each folder includes
 all three scenes, with 78 WebP files across the eight packs. The ultrawide
@@ -79,23 +80,26 @@ Each size uses the panel’s exact proportions.
 
 | Download all three scenes | Resolutions in the ZIP |
 | --- | --- |
-| [32∶9](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-32x9.zip) | 7680 × 2160, 5120 × 1440, 3840 × 1080 |
-| [32∶10](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-32x10.zip) | 7680 × 2400, 3840 × 1200 |
-| [Ultrawide](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-21x9.zip) | 5120 × 2160, 3840 × 1600, 3440 × 1440, 2560 × 1080 |
-| [16∶9](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-16x9.zip) | 5120 × 2880, 3840 × 2160, 2560 × 1440, 1920 × 1080 |
-| [16∶10](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-16x10.zip) | 4608 × 2880, 3840 × 2400, 2880 × 1800, 2560 × 1600, 1920 × 1200 |
-| [3∶2](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-3x2.zip) | 4320 × 2880, 3000 × 2000 |
-| [4∶3](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-4x3.zip) | 3840 × 2880, 2732 × 2048, 2048 × 1536 |
-| [9∶16](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-9x16.zip) | 2160 × 3840, 1440 × 2560, 1080 × 1920 |
+| [32∶9](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-32x9.zip) | 7680 × 2160, 5120 × 1440, 3840 × 1080 |
+| [32∶10](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-32x10.zip) | 7680 × 2400, 3840 × 1200 |
+| [Ultrawide](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-21x9.zip) | 5120 × 2160, 3840 × 1600, 3440 × 1440, 2560 × 1080 |
+| [16∶9](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-16x9.zip) | 5120 × 2880, 3840 × 2160, 2560 × 1440, 1920 × 1080 |
+| [16∶10](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-16x10.zip) | 4608 × 2880, 3840 × 2400, 2880 × 1800, 2560 × 1600, 1920 × 1200 |
+| [3∶2](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-3x2.zip) | 4320 × 2880, 3000 × 2000 |
+| [4∶3](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-4x3.zip) | 3840 × 2880, 2732 × 2048, 2048 × 1536 |
+| [9∶16](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-9x16.zip) | 2160 × 3840, 1440 × 2560, 1080 × 1920 |
 
-[Checksums for all packs](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-packs.sha256) · [Browse individual editions](editions)
+[Checksums for all packs](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-packs.sha256) · [Browse individual editions](editions)
 
-**The standard install uses the 7680 × 2160 panoramas.** The 16∶9 and
-16∶10 frames leave room for the sail pumps on the left. The portrait
-editions have their own compositions, with more sky above the aircraft
-and a foreground of water lilies below the glassreeds.
+**The standard install uses the 7680 × 2160 panoramas.** Each scene has
+three original compositions. The wide shots follow the coastline, the
+desktop frames bring the action closer, and the portraits give the
+clouds, flower canopy and hangar rafters room overhead.
 
-![Three portrait editions with a flowering valley, a lagoon and a path to the workshop.](docs/portrait.webp)
+![Three vertical scenes showing a courier, her swallow and a day on the mail route.](docs/portrait.webp)
+
+The [first collection of landscapes](https://github.com/priard/omarchy-theme-spacewind-light/releases/tag/v1.1.0)
+is still available for anyone who prefers the valley without the courier.
 
 To try the 3440 × 1440 version after extracting the ultrawide pack, run
 this command from the folder that contains the resolution directories.
@@ -112,13 +116,12 @@ The images work offline. The ZIP links point to GitHub.
 <summary>Inspect the mail boat at full size</summary>
 
 This 880 × 620 crop comes directly from the 7680 × 2160 wallpaper.
-Look for the stitched panels, the parcel straps and the brass rings
-around the cabin windows.
+Look for the pilot at the wheel, the reflected clouds and the brass rivets.
 
-![A full-size crop of the boat showing the rigging, timber hull and cargo.](docs/detail.png)
+![The pilot under a curved glass canopy with the clouds reflected in its panes.](docs/detail.png)
 
-The panoramas combine enlarged paintings and higher-detail illustrations
-of the boat, mill, marsh and airfield. [Source sizes and export process](artwork/README.md#the-valley)
+These exports use enlarged artwork and a separate high-resolution drawing
+of the mail boat. [Source sizes and export process](artwork/README.md#the-valley)
 
 </details>
 
@@ -160,7 +163,7 @@ The alternate editions have no matching intro.
 
 [Seed Flight](backgrounds/4-seed-flight.mp4) is a separate 18-second loop
 over Glassreed Fen. Both videos are silent, with a fixed camera.
-The [7680 × 2160 motion pack](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-motion-32x9.zip)
+The [7680 × 2160 motion pack](https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.2.0/space-wind-light-1.2.0-motion-32x9.zip)
 is available separately for systems that can decode 10-bit HEVC at that
 resolution. The included intro runs at 60 fps and the loop at 30 fps.
 For a completely still desktop, use the second or third wallpaper.

@@ -2,37 +2,36 @@
 
 ## The valley
 
-The three [source illustrations](masters) were created for this theme.
-The first scene started with a boat hanging beneath two curved sails,
-the second with a floating island of flowers and the third with a survey
-plane on runners. The illustrations use new settings, machinery and plant
-forms. No film frames or existing character designs were used as source art.
+A courier in a yellow jacket and a fork-tailed swallow share the mail
+route. The morning light over the cliffs gives way to the green shade
+of the fen and the sunset in the workshop. Each illustration pairs
+the flat shadows and thin outlines of an animation cel with a painted
+landscape. The characters, aircraft and settings are original to this
+collection.
 
-The [landscape sources](masters) measure 2172 × 724. Real-ESRGAN x4plus
-enlarges them to 8688 × 2896. The [print pass](print.cpp) retains 21% of
-a bicubic enlargement to preserve the original brush texture. Four
-[detail paintings](details) supply new linework in the most visible areas.
+Each scene starts from three different drawings. The export sizes are
+larger than the source paintings.
 
-| Detail | Region in the original | New illustration |
-| --- | ---: | ---: |
-| Mail boat and sails | 640 × 296 | 1844 × 853 |
-| Wind pumps | 388 × 280 | 1476 × 1065 |
-| Flowers and reflections | 672 × 384 | 1659 × 948 |
-| Aircraft and workshop | 920 × 352 | 2025 × 776 |
+| Artwork | Original drawing | Used for |
+| --- | ---: | --- |
+| [Panoramas](masters) | 2172 × 724 | 32∶9, 32∶10, ultrawide |
+| [Standard frames](academy) | 1448 × 1086 | 16∶9, 16∶10, 3∶2, 4∶3 |
+| [Portraits](portraits) | 941 × 1672 | 9∶16 |
 
-Optical flow aligns the edges of each detail with the surrounding landscape.
-The print pass matches broad color changes along the joins and keeps the
-fine lines in the central area. The [portrait compositions](portraits) start
-from their own 1060 × 1484 or 1065 × 1477 illustrations. The listed wallpaper
-resolutions describe the final exports.
+Real-ESRGAN x4plus-anime enlarges each drawing fourfold. The
+[print pass](print.cpp) mixes in 12% of a bicubic enlargement to keep
+some of the painted texture. In the first panorama, a separate
+[1575 × 999 drawing](details/airmail.png) adds the pilot, glass canopy,
+rigging and brass hinges to a 410 × 260 region. The original sky shows
+through the lines between the sails.
 
 Each target in [frames.tsv](frames.tsv) gets an exact aspect-ratio crop
 from the uncompressed print, followed by one WebP encode at quality 96
 with high-quality chroma subsampling. The first size in each row is in
 the repository. The extra sizes go to the corresponding release ZIP.
 
-Rebuilding uses a C++20 compiler, pkg-config, OpenCV with the video module,
-libwebp, ImageMagick 7 and Real-ESRGAN x4plus. Keep the executable
+Rebuilding uses a C++20 compiler, pkg-config, OpenCV 4 or 5,
+libwebp, ImageMagick 7 and Real-ESRGAN x4plus-anime. Keep the executable
 `realesrgan-ncnn-vulkan` beside its `models/` directory and put it on
 your path or set `REALESRGAN` to its absolute path. Set `MODELS` if
 the weights are stored elsewhere. From the repository root, run
@@ -42,7 +41,7 @@ artwork/render.sh
 ```
 
 Pass `--all` to also export the smaller sizes. Intermediate enlargements
-stay in `build/scale/`.
+stay in `build/scale/cels/`.
 
 ## Seed Flight
 
@@ -50,7 +49,8 @@ The [renderer](flight.cpp) projects each seed head as a ring of curved
 filaments. The stalk tilts in the wind and the nearer seeds appear larger.
 In the loop each seed leaves the frame before it wraps around. Its vertical
 oscillation and spin complete whole cycles over the 18 seconds.
-The intro lets the seeds fade away before handing off to the still.
+A small updraft lifts the seeds near the courier. In the intro they drift
+left with the grasses and fade before the handoff to the still.
 Neither shot moves the landscape.
 
 Build with a C++20 compiler, Qt 6 Gui with WebP support, pkg-config and
@@ -106,7 +106,6 @@ across the loop boundary.
 After committing the runtime files and `VERSION`, run `artwork/package.sh`.
 It creates a versioned archive and SHA-256 checksum under `build/releases/`,
 then compares the extracted files with the checkout.
-
 
 ## Build the screen packs
 

@@ -22,7 +22,10 @@ for file in 1-wind-post 2-glassreed-fen 3-kestrel-works; do
   done < artwork/frames.tsv
   # Compare the exported panorama to its source at thumbnail size. A missing
   # upscaler model can produce a valid file containing a nearly black picture.
-  magick "artwork/masters/$file.png" -resize '960x270^' -gravity center -extent 960x270 "$work/master.png"
+  # Wind Post gives the meadow priority over the upper sky.
+  top=25
+  if [[ $file == 1-wind-post ]]; then top=47; fi
+  magick "artwork/masters/$file.png" -resize '960x270^' -crop "960x270+0+$top" +repage "$work/master.png"
   magick "backgrounds/$file.webp" -resize 960x270 "$work/print.png"
   magick compare -metric RMSE "$work/master.png" "$work/print.png" null: 2>"$work/error" || [[ $? == 1 ]]
   awk -F '[()]' -v file="$file" 'NF>=3 {ok=1; print file, "normalized RMSE", $2; if ($2 > 0.12) exit 1} END{if (!ok) exit 1}' "$work/error"
