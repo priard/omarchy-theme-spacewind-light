@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 · 2026-12-26
+
+- Refined the sails, wind pumps, glassreeds and airfield with four higher-resolution paintings.
+- Added three portrait compositions, eight screen packs and 26 exact display sizes per scene.
+- Added full-resolution inspection and screen pack links to the offline gallery.
+- Updated the intro and loop and made both available in an optional 7680 × 2160 pack.
+
 ## 1.0.0 · 2026-12-26
 
 - Introduced Space Wind Light with ivory surfaces, teal ink, mint selections and a poppy-red alert color.

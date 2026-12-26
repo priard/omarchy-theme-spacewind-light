@@ -13,9 +13,13 @@ still=backgrounds/1-wind-post.webp
 size() { magick identify -ping -format %wx%h "$1"; }
 [[ $(size preview.png) == 1536x864 ]]
 for file in 1-wind-post 2-glassreed-fen 3-kestrel-works; do
-  [[ $(size "backgrounds/$file.webp") == 7680x2160 ]]
-  [[ $(size "editions/16x9/$file.webp") == 3840x2160 ]]
-  [[ $(size "editions/16x10/$file.webp") == 3456x2160 ]]
+  while read -r group expected rest; do
+    src="editions/$group"
+    if [[ $group == 32x9 ]]; then src=backgrounds; fi
+    [[ $(size "$src/$file.webp") == "$expected" ]] || {
+      echo "Expected $expected for $src/$file.webp" >&2; exit 1;
+    }
+  done < artwork/frames.tsv
   # Compare the exported panorama to its source at thumbnail size. A missing
   # upscaler model can produce a valid file containing a nearly black picture.
   magick "artwork/masters/$file.png" -resize '960x270^' -gravity center -extent 960x270 "$work/master.png"

@@ -27,9 +27,14 @@
     button { cursor:pointer }
     button:hover,select:hover { background:#edf4e9 }
     button[aria-pressed=true] { color:#fcfbef; background:#00575c; border-color:#00575c; text-decoration:underline; text-underline-offset:.25em }
-    label { color:#415b5e; display:flex; gap:.6rem; align-items:center }
+    label { color:#415b5e; display:flex; flex-wrap:wrap; gap:.6rem; align-items:center }
     figure { margin:0 }
-    #scene { display:block; width:100%; max-height:72vh; object-fit:contain; background:#edf4e9 }
+    #viewport { overflow:auto; max-height:72vh; background:#edf4e9 }
+    #scene { display:block; max-width:100%; max-height:72vh; margin:auto }
+    #viewport.zoomed #scene { max-width:none; max-height:none }
+    #actions { display:flex; flex-wrap:wrap; gap:.9rem; align-items:center }
+    #actions a { white-space:nowrap }
+    #info { min-width:12em }
     figcaption { margin:1.4rem 0 2.2rem }
     p { margin:.6em 0 0; max-width:65ch }
     #info,footer { color:#415b5e; font:500 .9rem/1.6 ui-monospace,monospace }
@@ -53,23 +58,35 @@
         <button type="button" aria-pressed="false">Glassreed Fen</button>
         <button type="button" aria-pressed="false">Kestrel Works</button>
       </div>
-      <label>Frame
+      <div class="choices"><label>Frame
         <select id="edition">
-          <option value="panorama">32∶9 · Panorama</option>
-          <option value="crop">21∶9 · Center crop</option>
+          <option value="32x9">32∶9 · Super ultrawide</option>
+          <option value="32x10">32∶10 · Wide desktop</option>
+          <option value="21x9">Ultrawide · 5K2K</option>
           <option value="16x9">16∶9 · Widescreen</option>
           <option value="16x10">16∶10 · Laptop</option>
+          <option value="3x2">3∶2 · Notebook</option>
+          <option value="4x3">4∶3 · Tablet</option>
+          <option value="9x16">9∶16 · Portrait</option>
         </select>
       </label>
+      <button id="zoom" type="button" title="Inspect at full resolution" aria-label="View at 1∶1" aria-controls="viewport" aria-pressed="false">1∶1</button></div>
     </form>
     <figure>
-      <img id="scene" src="../backgrounds/1-wind-post.webp" alt="A mail boat with orange sails flies over a river valley.">
+      <div id="viewport" tabindex="0" role="region" aria-label="Wallpaper preview. Scroll to explore at full resolution.">
+        <img id="scene" src="../backgrounds/1-wind-post.webp" alt="A mail boat with orange sails flies over a river valley.">
+      </div>
       <figcaption aria-live="polite">
         <div>
           <h2 id="title">Wind Post</h2>
           <p id="caption">The morning boat takes the river route, past the sail pumps and out to the bay.</p>
         </div>
-        <div id="info"><span id="size">7680 × 2160</span><br><a id="open" href="../backgrounds/1-wind-post.webp">Open full image ↗</a></div>
+        <div id="info">
+          <span id="size">7680 × 2160</span>
+          <div id="actions"><a id="open" href="../backgrounds/1-wind-post.webp">Open image ↗</a>
+            <a id="pack" href="https://github.com/priard/omarchy-theme-spacewind-light/releases/tag/v1.1.0">Get size pack ↓</a>
+          </div>
+        </div>
       </figcaption>
     </figure>
     <details>
@@ -82,39 +99,57 @@
     </details>
   </main>
   <footer>
-    <span>Space Wind Light · 1.0.0</span>
+    <span>Space Wind Light · 1.1.0</span>
     <a href="../backgrounds/intros/1-wind-post.mp4">Wind Post intro · 4.5 s</a>
     <a href="../backgrounds/4-seed-flight.mp4">Seed Flight loop · 18 s</a>
   </footer>
   <script>
     const get = id => document.getElementById(id)
-    const buttons = [...document.querySelectorAll('button')]
+    const buttons = [...document.querySelectorAll('[role=group] button')]
     const photo = get('scene')
     const scenes = [
       ['1-wind-post', photo.alt, get('caption').textContent],
       ['2-glassreed-fen', 'Pale fan-shaped flowers bend above a still lagoon.', 'A breeze lifts the seeds from the glassreeds. Two red sails pass on opposite sides of the island.'],
       ['3-kestrel-works', 'A twin-boom aircraft rests on a wooden platform above the clouds.', 'The last survey flight has landed. Only the windsock is still at work.']
     ]
+    const portraits = [
+      ['A mail boat banks above a winding river and a bank of red poppies.', 'The post follows the bends of the river, high above the poppies.'],
+      ['A translucent flower garden reflected in the lake behind a field of lilies.', 'White lilies catch the first light below the floating garden.'],
+      ['A path climbs through sunlit grass toward a plane parked on the ridge.', 'Follow the meadow path to the workshop above the clouds.']
+    ]
+    const viewport = get('viewport')
+    const zoom = get('zoom')
     let active = 0
+    function fit() {
+      const actual = zoom.getAttribute('aria-pressed') === 'true'
+      viewport.classList.toggle('zoomed', actual)
+      photo.style.width = actual ? photo.naturalWidth / window.devicePixelRatio + 'px' : ''
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2
+      viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2
+      get('size').textContent = photo.naturalWidth + ' × ' + photo.naturalHeight
+    }
+    photo.addEventListener('load', fit)
+    zoom.addEventListener('click', () => {
+      zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'))
+      fit()
+      if (viewport.classList.contains('zoomed')) viewport.focus({ preventScroll: true })
+    })
+    window.addEventListener('resize', fit)
     function show() {
       const [file, alt, caption] = scenes[active]
       const edition = get('edition').value
-      const crop = edition === 'crop'
-      const wide = crop || edition === 'panorama'
+      const wide = edition === '32x9'
       const folder = wide ? 'backgrounds' : 'editions/' + edition
       const path = '../' + folder + '/' + file + '.webp'
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)))
-      photo.alt = alt
+      const [description, story] = edition === '9x16' ? portraits[active] : [alt, caption]
+      photo.alt = description
       photo.src = path
-      photo.style.aspectRatio = crop ? '21/9' : 'auto'
-      photo.style.objectFit = crop ? 'cover' : 'contain'
-      photo.style.maxWidth = crop ? '168vh' : '100%'
-      photo.style.margin = 'auto'
       get('title').textContent = buttons[active].textContent
-      get('caption').textContent = caption
-      get('size').textContent = crop ? '21∶9 preview of 32∶9' : (wide ? 7680 : edition === '16x9' ? 3840 : 3456) + ' × 2160'
+      get('caption').textContent = story
       get('open').href = path
-      get('open').textContent = crop ? 'Open panorama ↗' : 'Open full image ↗'
+      get('pack').href = 'https://github.com/priard/omarchy-theme-spacewind-light/releases/download/v1.1.0/space-wind-light-1.1.0-' + edition + '.zip'
+      if (photo.complete && photo.naturalWidth) fit()
     }
     buttons.forEach((b, i) => b.addEventListener('click', () => { active = i; show() }))
     get('edition').addEventListener('change', show)

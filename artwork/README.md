@@ -8,23 +8,41 @@ the second with a floating island of flowers and the third with a survey
 plane on runners. The illustrations use new settings, machinery and plant
 forms. No film frames or existing character designs were used as source art.
 
-The expanded compositions leave space above the sails, flower heads and
-wing tips. The files in `masters/` measure 2172 × 724. The [export script](render.sh)
-enlarges them with Real-ESRGAN x4plus and mixes in 20% of a Mitchell
-resize to retain brush texture. The 7680 × 2160 panoramas and the two
-smaller editions are separate exports from this enlarged source.
+The [landscape sources](masters) measure 2172 × 724. Real-ESRGAN x4plus
+enlarges them to 8688 × 2896. The [print pass](print.cpp) retains 21% of
+a bicubic enlargement to preserve the original brush texture. Four
+[detail paintings](details) supply new linework in the most visible areas.
 
-To reproduce the stills, install ImageMagick 7 with WebP support and keep
-`realesrgan-ncnn-vulkan` with its `models/` directory. Put the executable
-on your path or set `REALESRGAN` to its absolute path. Set `MODELS` if
+| Detail | Region in the original | New illustration |
+| --- | ---: | ---: |
+| Mail boat and sails | 640 × 296 | 1844 × 853 |
+| Wind pumps | 388 × 280 | 1476 × 1065 |
+| Flowers and reflections | 672 × 384 | 1659 × 948 |
+| Aircraft and workshop | 920 × 352 | 2025 × 776 |
+
+Optical flow aligns the edges of each detail with the surrounding landscape.
+The print pass matches broad color changes along the joins and keeps the
+fine lines in the central area. The [portrait compositions](portraits) start
+from their own 1060 × 1484 or 1065 × 1477 illustrations. The listed wallpaper
+resolutions describe the final exports.
+
+Each target in [frames.tsv](frames.tsv) gets an exact aspect-ratio crop
+from the uncompressed print, followed by one WebP encode at quality 96
+with high-quality chroma subsampling. The first size in each row is in
+the repository. The extra sizes go to the corresponding release ZIP.
+
+Rebuilding uses a C++20 compiler, pkg-config, OpenCV with the video module,
+libwebp, ImageMagick 7 and Real-ESRGAN x4plus. Keep the executable
+`realesrgan-ncnn-vulkan` beside its `models/` directory and put it on
+your path or set `REALESRGAN` to its absolute path. Set `MODELS` if
 the weights are stored elsewhere. From the repository root, run
 
 ```sh
 artwork/render.sh
 ```
 
-Pass a single stem, such as `artwork/render.sh 2-glassreed-fen`, to export
-one scene. Intermediate prints stay in `build/scale/`.
+Pass `--all` to also export the smaller sizes. Intermediate enlargements
+stay in `build/scale/`.
 
 ## Seed Flight
 
@@ -46,6 +64,9 @@ artwork/motion.sh
 | --- | --- | --- | --- |
 | Wind Post intro | 5120 × 1440 | 60 fps | 270 |
 | Seed Flight | 3840 × 1080 | 30 fps | 540 |
+
+Run `artwork/motion.sh --all` to also render both clips at 7680 × 2160
+for the separate motion pack. The frame counts and rates stay the same.
 
 ## Desktop preview
 
@@ -85,3 +106,11 @@ across the loop boundary.
 After committing the runtime files and `VERSION`, run `artwork/package.sh`.
 It creates a versioned archive and SHA-256 checksum under `build/releases/`,
 then compares the extracted files with the checkout.
+
+
+## Build the screen packs
+
+After `artwork/render.sh --all` and `artwork/motion.sh --all`, run
+`artwork/packs.sh`. This needs zip, unzip, webpinfo and FFmpeg.
+The script collects all 26 screen sizes in `build/sizes/`, tests
+the nine archives and writes their checksums in `build/releases/`.

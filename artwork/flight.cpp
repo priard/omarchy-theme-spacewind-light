@@ -45,10 +45,11 @@ static void drawSeed(QPainter &p, double size, double phase, double tilt) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 3) return 2;
+    if (argc != 4) return 2;
     const bool loop = QString(argv[1]) == "loop";
     const int frames = loop ? 540 : 270;
-    const int width = loop ? 3840 : 5120, height = width*9/32;
+    const int width = QString(argv[3]).toInt(), height = width*9/32;
+    if (width != 3840 && width != 5120 && width != 7680) return 2;
     const QImage base = QImage(argv[2]).scaled(width, height, Qt::IgnoreAspectRatio,
         Qt::SmoothTransformation).convertToFormat(QImage::Format_RGB32);
     if (base.isNull()) return 1;
