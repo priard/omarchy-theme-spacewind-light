@@ -12,6 +12,14 @@ loop=backgrounds/4-seed-flight.mp4
 still=backgrounds/1-wind-post.webp
 size() { magick identify -ping -format %wx%h "$1"; }
 [[ $(size preview.png) == 1536x864 ]]
+# The picker crops to 768 x 475 and masks two 28 px corners. Allow only
+# the airmail stripes above and below the paper in the side margins.
+for edge in west east; do
+  [[ $(magick preview.png -gravity "$edge" -crop 150x816+0+0 +repage -format '%k' info:) == 1 ]] || {
+    echo "Picker content crosses the $edge margin." >&2
+    exit 1
+  }
+done
 for file in 1-wind-post 2-glassreed-fen 3-kestrel-works; do
   while read -r group expected rest; do
     src="editions/$group"

@@ -33,6 +33,22 @@ Mat enlargement(const string &name, const string &collection, const string &suff
     return image;
 }
 
+// Each full-resolution drawing has its own windmill perspective. The
+// transparent inserts include the hub and the top of the lattice tower.
+void windmill(Mat &painting, Point origin, const string &view) {
+    Mat detail = imread("artwork/details/windmill-" + view + ".png", IMREAD_UNCHANGED);
+    CV_Assert(!detail.empty() && detail.type() == CV_8UC4);
+    Mat area = painting(Rect(origin, detail.size()));
+    for (int y = 0; y < area.rows; ++y) {
+        for (int x = 0; x < area.cols; ++x) {
+            const auto ink = detail.at<Vec4b>(y,x);
+            auto &base = area.at<Vec3b>(y,x);
+            for (int c = 0; c < 3; ++c)
+                base[c] = saturate_cast<uchar>(std::lerp(double(base[c]), double(ink[c]), ink[3] / 255.));
+        }
+    }
+}
+
 // The mail boat floats in open sky. The join runs through sky in both
 // drawings so the coastline and the clouds stay on the original plate.
 void mailBoat(Mat &panorama) {
@@ -118,9 +134,14 @@ int main(int argc, char **argv) {
     if (scene < 1 || scene > 3) return 2;
     Mat wide = enlargement(name, "masters", "");
     CV_Assert(wide.size() == Size(8688,2896));
-    if (scene == 1) mailBoat(wide);
     Mat standard = enlargement(name, "academy", "-academy");
     Mat tall = enlargement(name, "portraits", "-portrait");
+    if (scene == 1) {
+        mailBoat(wide);
+        windmill(wide, {180,1120}, "wide");
+        windmill(standard, {160,1732}, "standard");
+        windmill(tall, {22,4252}, "tall");
+    }
     std::ifstream frames("artwork/frames.tsv");
     if (!frames) return 1;
     string line, group, dimensions;

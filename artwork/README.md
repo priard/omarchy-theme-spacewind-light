@@ -25,13 +25,19 @@ some of the painted texture. In the first panorama, a separate
 rigging and brass hinges to a 410 × 260 region. The original sky shows
 through the lines between the sails.
 
+Wind Post has three windmill details, one for each perspective
+([panorama](details/windmill-wide.png), [standard](details/windmill-standard.png)
+and [portrait](details/windmill-tall.png)). The print pass aligns the five
+sails with the tower before cropping and dithering. The windmill lies
+outside the ultrawide 21∶9 crop.
+
 ## Bayer dithering
 
 The [frame list](frames.tsv) gives each display size an exact aspect-ratio
 crop. The first size in each row lives in the repository. The extra sizes
 go to the corresponding release ZIP.
 
-The print pass recreates the full-color frames from version 1.2.0 at
+The print pass saves the full-color frames at
 quality 96 in `build/continuous/`. The [Bayer pass](bayer.mjs) uses these
 same inputs for the whole scene, including the pilot, sky and foreground.
 For each RGB555 color bin it picks a pair from 32 fixed colors and uses
@@ -88,8 +94,18 @@ The [desktop](../docs/desktop.webp) combines captures from a headless Sway
 session with the Wind Post panorama. The two Foot windows use Geist Mono
 and the generated terminal palette. Neovim runs Aether with the generated
 colors. The sample Lua file, prompt, window positions and frames were staged.
-The [picker cover](../preview.png) uses a tighter crop, the [mail boat mark](mark.svg)
-and Source Serif 4 Display.
+
+The [picker cover](../preview.png) pairs the [mail boat mark](mark.svg)
+with the complete 4∶3 painting. Omarchy crops the 1536 × 864 preview
+to a 768 × 475 card with slanted sides. The outer 150 pixels on each
+side hold only paper and decorative stripes.
+
+To rebuild the cover after `artwork/render.sh`, install `rsvg-convert`,
+Inter and Source Serif 4 Display, then run
+
+```sh
+node artwork/preview.mjs
+```
 
 ## Verify and package
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 · 2026-12-27
+
+- Reframed the airmail cover so the picker shows the entire name, logo, palette and illustration.
+- Restored the fifth sail on the Wind Post windmill in all three drawings and both sizes of the intro.
+- Added a check for clear margins along the slanted edges of the picker.
+
 ## 1.3.0 · 2026-12-27
 
 - Applied 8 × 8 Bayer dithering with a shared 32-color palette across all three scenes.
